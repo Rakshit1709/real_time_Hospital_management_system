@@ -4,6 +4,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 export default function PrivacySelection() {
   const navigate = useNavigate();
   const { state } = useLocation();
+  const accountId = state.accountId;
 
   const patientName = state?.name || "Patient";
   const patientId = state?.patientId;
@@ -17,6 +18,7 @@ export default function PrivacySelection() {
       state: {
         name: patientName,
         patientId,
+        accountId,
         privacyMode: mode,
       },
     });

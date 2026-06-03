@@ -986,7 +986,7 @@ def delete_appointment(appointment_id):
 # ── Get Upcoming Appointments for Doctor ──────────────────────────────────────
 @app.route('/appointments/upcoming/<int:doctor_id>')
 def get_upcoming_appointments(doctor_id):
-    db = None
+    db = None   
     cursor = None
     try:
         db = get_db_connection()

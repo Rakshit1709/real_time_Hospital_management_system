@@ -36,6 +36,9 @@ export default function NirvanaChat() {
   const patientId =
     state?.patientId;
   const privacyMode = state?.privacyMode || "anonymous";
+  const accountId = state.accountId;
+  console.log("ACCOUNT ID:", accountId);
+  console.log("PATIENT ID:", patientId);
 
   const [isDark,     setIsDark]     = useState(() => localStorage.getItem("nirvana-theme") !== "light");
   const [messages,   setMessages]   = useState([]);
@@ -101,7 +104,7 @@ export default function NirvanaChat() {
       const res  = await fetch(`${API_URL}/nirvana_chat`, {
         method:  "POST",
         headers: { "Content-Type": "application/json" },
-        body:    JSON.stringify({ messages: groqMessages, patient_id: patientId,  privacy_mode: privacyMode,}),
+        body:    JSON.stringify({ messages: groqMessages, patient_id: accountId,  privacy_mode: privacyMode,}),
       });
       const data = await res.json();
 

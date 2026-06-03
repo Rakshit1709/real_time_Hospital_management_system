@@ -6,7 +6,7 @@ import Toast from "./Toast";
 const EMPTY = {
   name: "", age: "", gender: "", phone: "", address: "",
   insurance_provider: "", policy_number: "",
-  medical_history: "", current_medication: "",
+  medical_history: "", current_medication: "", email: ""
 };
 
 export default function PatientRegistry() {
@@ -180,6 +180,7 @@ export default function PatientRegistry() {
                 </div>
               </div>
 
+              {/* ── Full Name + Email ── */}
               <div className="pr-grid-2" style={{ marginBottom: 14 }}>
                 <div className="pr-field">
                   <label className="pr-label">Full Name</label>
@@ -188,14 +189,21 @@ export default function PatientRegistry() {
                     onChange={handleChange} required />
                 </div>
                 <div className="pr-field">
+                  <label className="pr-label">Email Address</label>
+                  <input className="pr-input" type="email" name="email"
+                    placeholder="e.g. john@email.com" value={form.email}
+                    onChange={handleChange} required />
+                </div>
+              </div>
+
+              {/* ── Age + Gender ── */}
+              <div className="pr-grid-2" style={{ marginBottom: 14 }}>
+                <div className="pr-field">
                   <label className="pr-label">Age</label>
                   <input className="pr-input" type="number" name="age"
                     placeholder="e.g. 35" min="0" max="150" value={form.age}
                     onChange={handleChange} required />
                 </div>
-              </div>
-
-              <div className="pr-grid-2" style={{ marginBottom: 14 }}>
                 <div className="pr-field">
                   <label className="pr-label">Gender</label>
                   <select className="pr-select" name="gender" value={form.gender}
@@ -206,15 +214,16 @@ export default function PatientRegistry() {
                     <option value="Other">Other</option>
                   </select>
                 </div>
+              </div>
+
+              {/* ── Phone + Address ── */}
+              <div className="pr-grid-2">
                 <div className="pr-field">
                   <label className="pr-label">Phone Number</label>
                   <input className="pr-input" type="text" name="phone"
                     placeholder="e.g. +1 555 000 0000" value={form.phone}
                     onChange={handleChange} required />
                 </div>
-              </div>
-
-              <div className="pr-grid-1">
                 <div className="pr-field">
                   <label className="pr-label">Address</label>
                   <input className="pr-input" type="text" name="address"

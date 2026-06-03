@@ -671,6 +671,7 @@ export default function PatientHome() {
                         state: {
       name: patientName,
       patientId,
+      accountId,
       },
   })
 }
